@@ -1,6 +1,7 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\TestController;
+// use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,10 +15,16 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/hello', function () {
-    return response()->json(['message' => 'Hello, World!',], 200);
+Route::group([
+    'prefix' => '{company}'
+], function () {
+    Route::prefix('info')->group(function () {
+        Route::get('/hello', [TestController::class, 'fetchHello']);
+        Route::post('/create-tenant', [TestController::class, 'createTenant']);
+    });
 });
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+
+// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+//     return $request->user();
+// });
